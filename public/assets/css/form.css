@@ -1,0 +1,97 @@
+/* Sistem kontrol formulir tunggal (dimuat terakhir). Hanya di dalam .app-body; checkbox/radio tidak disentuh. */
+.app-body {
+  --fc-h: var(--h-44);
+  --fc-line: var(--ink-400, var(--c-ink-2));
+  --fc-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 6 4.5 4 4.5-4' stroke='%23334155' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.app-body :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="tel"], input[type="number"], input[type="date"], input[type="month"], select:not([multiple]), textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--fc-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line-200, var(--c-line-2));
+  border-radius: var(--r-md);
+  background-color: var(--white, #fff);
+  color: var(--ink-900, var(--c-ink));
+  min-height: var(--fc-h);
+  font-family: inherit;
+  font-size: var(--fs-14);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-isi);
+  letter-spacing: 0;
+  box-shadow: none;
+  transition: border-color var(--t-cepat) ease, box-shadow var(--t-cepat) ease;
+}
+.app-body textarea:not([type="x"]) { height: auto; min-height: 88px; padding: var(--sp-3) var(--sp-3); resize: vertical; }
+.app-body input::placeholder, .app-body textarea::placeholder { color: var(--ink-400, var(--c-ink-2)); opacity: 1; }
+.app-body :is(input, select, textarea):hover:not(:disabled) { border-color: var(--ink-200, var(--c-line)); }
+.app-body :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="tel"], input[type="number"], input[type="date"], input[type="month"], select:not([multiple]), textarea):focus-visible {
+  outline: 2px solid var(--blue-500, var(--c-blue));
+  outline-offset: 1px;
+  border-color: var(--blue-500, var(--c-blue));
+}
+.app-body :is(input, select, textarea):disabled { background-color: var(--surface-slate-100, var(--c-bg)); color: var(--ink-600, var(--c-ink-2)); cursor: not-allowed; }
+.app-body :is(input, select, textarea)[aria-invalid="true"], .app-body :is(input, select, textarea):user-invalid { border-color: var(--red-600, var(--c-kritis-tx)); }
+.app-body input[type="date"], .app-body input[type="month"] { font-variant-numeric: tabular-nums; }
+.app-body input[type="search"]::-webkit-search-cancel-button { cursor: pointer; }
+
+/* Select: satu chevron saja */
+.app-body select:not([multiple]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: var(--sp-7);
+  background-image: var(--fc-chevron);
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  text-overflow: ellipsis;
+}
+.app-body select:not([multiple])::picker-icon { display: none; }
+
+/* Label: 13px/600, jarak 6px ke kolom */
+.app-body label:not(:has(input[type="checkbox"], input[type="radio"])) {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-label);
+  line-height: var(--lh-rapat);
+  color: var(--ink-700, var(--c-ink));
+}
+.app-body label:has(> :is(input, select, textarea, .cari-wrap)):not(:has(input[type="checkbox"], input[type="radio"])) { display: grid; gap: var(--sp-2); align-content: start; }
+.app-body label .sub, .app-body label small { font-weight: var(--fw-isi); }
+
+/* Tombol di sebelah kolom: tinggi sama */
+.app-body :is(form, .fc-row):has(:is(input:not([type="hidden"]), select)) .btn-sm { min-height: var(--fc-h); height: var(--fc-h); padding-block: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Combobox pilih-cari.js */
+.cari-wrap { position: relative; min-width: 0; }
+.cari-wrap > select { position: absolute; inset: 0 auto auto 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cari-wrap > input { padding-right: var(--sp-7); background-image: var(--fc-chevron); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px 16px; }
+.cari-list { position: absolute; z-index: 30; inset: calc(100% + 4px) 0 auto 0; max-height: min(20rem, 45vh); overflow: auto; margin: 0; padding: var(--sp-1); list-style: none; background: var(--white, #fff); border: 1px solid var(--line-200, var(--c-line-2)); border-radius: var(--r-sm); box-shadow: 0 12px 32px rgb(8 28 78 / 18%); font-size: var(--fs-14); font-weight: var(--fw-label); }
+.cari-list[hidden] { display: none; }
+.cari-list.cari-atas { inset: auto 0 calc(100% + 4px) 0; }
+.cari-list li { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-xs); color: var(--ink-900, var(--c-ink)); cursor: pointer; }
+.cari-list li[aria-selected="true"] { background: var(--c-blue-soft); color: var(--c-navy); }
+.cari-list li.cari-aktif { background: var(--blue-700, var(--c-blue-hover)); color: #fff; }
+.cari-list li.cari-kosong { color: var(--ink-600, var(--c-ink-2)); cursor: default; }
+.cari-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Tautan aksi sekunder: biru, panah, bisa diklik jelas */
+.tautan-aksi { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-14); font-weight: var(--fw-label); color: var(--blue-600, var(--c-blue)); text-decoration: none; white-space: nowrap; }
+.tautan-aksi::after { content: "\2192"; }
+.tautan-aksi:hover { text-decoration: underline; }
+.tautan-aksi:focus-visible { outline: 3px solid #1e5eff66; outline-offset: 2px; border-radius: var(--r-xs); }
+@media (pointer: coarse) { .tautan-aksi { min-height: 44px; } }
+
+/* Perangkat sentuh: kontrol dan target klik minimal 44px (kotak centang dibesarkan lewat labelnya) */
+@media (pointer: coarse) {
+  .app-body { --fc-h: 44px; }
+  .app-body label:has(> input[type="checkbox"], > input[type="radio"]) { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--h-44); }
+  .app-body .btn-sm, .app-body :is(td, th, .ov-jump) > a, .app-body :is(td, th) a.btn { min-height: var(--h-44); display: inline-flex; align-items: center; }
+}
+
+.config-lipat > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--blue-600, var(--c-blue)); font-weight: var(--fw-label); }
+
+.lewati-konten { position: absolute; left: -9999px; top: 8px; z-index: 1000; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); background: var(--navy-900, var(--c-navy)); color: #fff; font-weight: var(--fw-judul); }
+.lewati-konten:focus { left: 8px; outline: 2px solid var(--blue-500, var(--c-blue)); outline-offset: 2px; }
+#konten:focus { outline: none; }

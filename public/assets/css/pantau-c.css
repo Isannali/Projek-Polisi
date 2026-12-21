@@ -1,0 +1,341 @@
+/* Gaya C untuk grup Pantau: Peta, Isu, Prioritas pimpinan, Ringkasan nasional, Platform, Hasil pencarian. Kerangka ada di gaya-c.css, kartu feed di feed.css. */
+
+/* Kartu isi dan kepala kartu */
+.pc-card { padding:var(--sp-5) var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-4); min-width:0; }
+.pc-kepala { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--sp-3) var(--sp-4); flex-wrap:wrap; }
+.pc-kepala > div { min-width:0; }
+.pc-kepala h2 { margin:0; font-family:inherit; font-size:var(--fs-20); font-weight:var(--fw-tebal); letter-spacing:-.01em; color:var(--fd-ink); }
+.pc-kepala p { margin:var(--sp-1) 0 0; font-size:var(--fs-13); color:var(--fd-muted); max-width:70ch; }
+.pc-catatan { margin:0; font-size:var(--fs-13); line-height:var(--lh-isi); color:var(--fd-muted); }
+.pc-catatan-kuning { padding:var(--sp-3) var(--sp-4); border-radius:var(--r-md); background:var(--c-sedang-bg); color:var(--c-sedang-tx); }
+.fd .pc-catatan-kuning a { color:var(--c-tinggi-tx); font-weight:var(--fw-judul); text-decoration:underline; }
+.pc-kosong { padding:var(--sp-5) var(--sp-1); color:var(--fd-muted); font-size:var(--fs-14); }
+.is-merah, .fd .is-merah b { color:var(--c-kritis-tx); }
+
+/* Keputusan di atas (Pimpinan, Nasional): angka yang perlu tindakan, masing-masing satu aksi */
+.pc-putus { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:var(--sp-3); }
+.pc-putus-item { --pc-warna:var(--c-line); }
+.fd a.pc-putus-item, .pc-putus-item { position:relative; overflow:hidden; display:flex; flex-direction:column; gap:var(--sp-2); padding:var(--sp-5) var(--sp-5) var(--sp-4); color:var(--fd-ink); }
+.pc-putus-item::before { content:""; position:absolute; inset:0 0 auto; height:4px; background:var(--pc-warna); }
+.fd a.pc-putus-item:hover { color:var(--fd-ink); box-shadow:0 0 0 2px var(--fd-blue),0 10px 28px rgba(11,18,32,.07); }
+.pc-putus-item.is-merah { --pc-warna:var(--c-kritis); }
+.pc-putus-item.is-oranye { --pc-warna:var(--c-tinggi); }
+.pc-putus-item.is-nol { --pc-warna:var(--c-rendah); }
+section > .fd-rt + .pc-putus, section > .fd-rt + .pc-catatan + .pc-putus { margin-top:var(--sp-3); }
+.pc-putus-item > span { font-size:var(--fs-14); font-weight:var(--fw-judul); }
+.pc-putus-item strong { font-family:var(--font-angka); font-size:var(--fs-28); font-weight:var(--fw-judul); line-height:var(--lh-rapat); letter-spacing:-.02em; }
+.pc-putus-item.is-merah strong { color:var(--c-kritis-tx); }
+.pc-putus-item small { font-size:var(--fs-13); color:var(--fd-muted); }
+.pc-putus-item em { font-style:normal; font-size:var(--fs-13); font-weight:var(--fw-judul); color:var(--fd-blue); margin-top:auto; }
+
+/* Tabel bersih; di ponsel tiap baris jadi kartu bertumpuk (label dari data-label) */
+.pc-tabel { width:100%; border-collapse:collapse; font-size:var(--fs-14); }
+.pc-tabel th, .pc-tabel td { padding:var(--sp-3) var(--sp-3); text-align:left; vertical-align:top; border-bottom:1px solid var(--c-bg); }
+.pc-tabel thead th { font-size:var(--fs-12); font-weight:var(--fw-judul); color:var(--fd-muted); text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
+.pc-tabel tbody th { font-weight:var(--fw-judul); }
+.pc-tabel tbody th a.fd-n { white-space:nowrap; }
+.pc-tabel tbody tr:last-child > * { border-bottom:0; }
+.pc-tabel .num { text-align:right; font-family:var(--font-angka); font-variant-numeric:tabular-nums; }
+.pc-tabel thead .num, .pc-tabel tfoot th { font-family:var(--font-ui); }
+.pc-tabel small { display:block; font-family:var(--font-ui); font-size:var(--fs-12); color:var(--fd-muted); }
+.pc-tabel tfoot > tr > * { font-weight:var(--fw-tebal); border-top:2px solid var(--fd-line); border-bottom:0; }
+/* Tabel satuan: kolom angka sama lebar, baris tidak bergeser saat angka panjang. */
+.pc-tabel-rata { table-layout:fixed; }
+.pc-tabel-rata thead th { white-space:normal; vertical-align:bottom; }
+.pc-tabel-rata .pc-kol-jenis { width:10%; }
+.pc-tabel-rata .pc-kol-angka { width:13%; }
+/* Catatan di bawah angka satu baris saja, supaya tinggi baris tabel seragam. */
+.pc-tabel-rata td.num small { margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pc-sub { display:block; font-size:var(--fs-13); font-weight:var(--fw-isi); color:var(--fd-muted); margin-top:2px; }
+.pc-tier-1 { padding-left:var(--sp-6) !important; }
+.pc-tier-2 { padding-left:var(--sp-8) !important; }
+.pc-tier-3 { padding-left:var(--sp-9) !important; }
+.pc-lagi summary { cursor:pointer; min-height:44px; display:flex; align-items:center; font-size:var(--fs-14); font-weight:var(--fw-judul); color:var(--fd-blue); }
+
+/* Peta */
+.pc-peta { grid-template-columns:minmax(0,1fr) 340px; }
+/* Laptop 1101–1279 px: kolom kanan sedikit lebih sempit supaya kartu peta cukup lebar untuk ubin sebaris dan petanya lebih besar. */
+@media (min-width:1101px) and (max-width:1279px) { .pc-peta { grid-template-columns:minmax(0,1fr) 290px; } }
+.pc-peta #peta-satuan { height:460px; border-radius:var(--r-lg); overflow:hidden; background:var(--c-line-2); z-index:0; }
+.pc-legenda { display:flex; gap:var(--sp-2) var(--sp-4); flex-wrap:wrap; font-size:var(--fs-13); color:var(--fd-muted); }
+.pc-legenda span { display:inline-flex; align-items:center; gap:var(--sp-2); }
+.pc-sw { display:inline-block; width:10px; height:10px; border-radius:50%; }
+.pc-sw-alarm { background:var(--c-kritis); }
+.pc-sw-lain { background:#2b9fd8; }
+.pc-sw-proses { background:var(--c-sedang); }
+.pc-sw-selesai { background:var(--c-rendah); }
+.pc-peta path.pt-dot { stroke:#fff; stroke-width:2; fill-opacity:.95; }
+.pc-peta path.pt-dot-alarm { fill:var(--c-kritis); }
+.pc-peta path.pt-dot-lain { fill:#2b9fd8; }
+.pc-peta path.pt-dot-proses { fill:var(--c-sedang); }
+.pc-peta path.pt-dot-selesai { fill:var(--c-rendah); }
+.pc-peta path.pt-pulse { stroke:var(--c-kritis); animation:pc-denyut 1.8s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes pc-denyut { from { opacity:.8; transform:scale(.6); } to { opacity:0; transform:scale(1.4); } }
+.pc-peta .leaflet-popup-content { font-family:var(--font-ui); font-size:var(--fs-13); }
+.pc-rank { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.pc-rank li + li { border-top:1px solid var(--c-bg); }
+.fd .pc-rank a { display:flex; gap:var(--sp-3); align-items:flex-start; padding:var(--sp-3) 0; color:var(--fd-ink); min-height:44px; }
+.fd .pc-rank a:hover b { color:var(--fd-blue-dark); }
+.pc-rk { flex:none; display:inline-grid; place-items:center; width:26px; height:26px; border-radius:var(--r-sm); background:var(--c-blue-soft); color:var(--c-navy); font-size:var(--fs-13); font-weight:var(--fw-tebal); }
+.is-lewat .pc-rk { background:var(--c-kritis); color:#fff; }
+.pc-rank-isi { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.pc-rank-isi b { font-size:var(--fs-14); }
+.pc-rank-isi span { font-size:var(--fs-13); color:var(--fd-muted); }
+.pc-rank-isi em { font-style:normal; font-weight:var(--fw-judul); color:var(--c-kritis-tx); }
+.pc-baris-nilai { display:flex; justify-content:space-between; gap:var(--sp-3); font-size:var(--fs-14); padding:var(--sp-2) 0; }
+.pc-baris-nilai b { white-space:nowrap; font-size:var(--fs-13); }
+/* Atribusi OSM wajib tampil; warna digelapkan agar kontras ≥ 4,5:1. */
+.pc-peta .leaflet-control-attribution { background:rgba(255,255,255,.95); color:var(--c-ink); font-size:var(--fs-12); }
+.pc-peta .leaflet-control-attribution a { color:var(--c-blue-hover); }
+
+/* Prioritas pimpinan: label urgensi tiket */
+.pc-level { display:inline-flex; align-items:center; height:24px; padding:0 var(--sp-2); margin-right:var(--sp-1); border-radius:var(--r-sm); font-size:var(--fs-12); font-weight:var(--fw-tebal); background:var(--c-blue-soft); color:var(--c-navy); }
+.pc-level.lvl-sedang { background:var(--c-sedang-bg); color:var(--c-sedang-tx); }
+.pc-level.lvl-tinggi { background:var(--c-tinggi-bg); color:var(--c-tinggi-tx); }
+.pc-level.lvl-kritis { background:var(--c-kritis-bg); color:var(--c-kritis-tx); }
+
+/* Ringkasan nasional: dua daftar berdampingan */
+.pc-dua { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-4); }
+.pc-daftar { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; }
+.pc-daftar li { display:flex; flex-direction:column; gap:var(--sp-1); padding:var(--sp-3) 0; border-top:1px solid var(--c-bg); font-size:var(--fs-14); }
+.pc-daftar li:first-child { border-top:0; padding-top:0; }
+.pc-daftar li > span { font-size:var(--fs-13); color:var(--fd-muted); }
+.fd .pc-daftar a { font-weight:var(--fw-judul); }
+
+/* Platform */
+.pc-pills-lebar { flex:1 1 auto; min-width:0; }
+.pc-stat { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp-3) var(--sp-5); }
+.pc-stat > div { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.pc-stat span { font-size:var(--fs-13); color:var(--fd-muted); }
+.pc-stat strong { font-size:var(--fs-28); font-weight:var(--fw-judul); color:var(--fd-ink); overflow-wrap:anywhere; }
+.pc-stat small { font-size:var(--fs-12); color:var(--fd-muted); }
+.pc-tiga { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-4); }
+.pc-tren { display:flex; gap:var(--sp-2); align-items:flex-end; height:100px; }
+.pc-tren > div { flex:1; min-width:6px; display:flex; flex-direction:column-reverse; border-radius:var(--r-xs) var(--r-xs) 0 0; overflow:hidden; }
+.pc-neg { background:var(--c-kritis); }
+.pc-net { background:var(--c-ink-3); }
+.pc-pos { background:var(--c-blue); }
+.pc-sumbu { display:flex; justify-content:space-between; font-size:var(--fs-12); color:var(--fd-muted); }
+.pc-konten { min-width:240px; max-width:520px; font-weight:var(--fw-isi); line-height:var(--lh-isi); overflow-wrap:anywhere; }
+.fd .pc-konten > a:first-child { color:var(--fd-ink); font-weight:var(--fw-label); }
+.pc-demo { display:inline-block; margin:var(--sp-1) var(--sp-2) 0 0; padding:2px var(--sp-2); border-radius:var(--r-pill); background:var(--c-sedang-bg); color:var(--c-sedang-tx); font-size:var(--fs-12); font-weight:var(--fw-judul); }
+.pc-judul-post { margin:0; font-size:var(--fs-20); font-weight:var(--fw-tebal); }
+.pc-teks-post { margin:0; white-space:pre-wrap; line-height:var(--lh-isi); font-size:var(--fs-16); max-width:75ch; }
+.pc-mulai { align-self:flex-start; }
+
+/* Isu */
+.pc-baris-alat { display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2) var(--sp-4); flex-wrap:wrap; }
+.pc-skor { font-size:var(--fs-13); color:var(--fd-muted); }
+.fd .pc-judul-tautan { color:inherit; text-decoration:none; }
+.fd .pc-judul-tautan:hover { color:var(--c-blue-hover); text-decoration:underline; text-underline-offset:3px; }
+.fd .pc-skor .sr-only, .fd .pc-judul-tautan .sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.pc-skor strong { color:var(--fd-ink); }
+.fd-judul-row .pc-rk { margin-top:var(--sp-1); }
+
+@media (max-width:1100px) {
+  .pc-dua, .pc-peta { grid-template-columns:minmax(0,1fr); }
+  .pc-tiga { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+  .pc-peta #peta-satuan { height:380px; }
+}
+@media (prefers-reduced-motion: reduce) { .pc-peta path.pt-pulse { animation:none; } }
+
+@media (max-width:760px) {
+  .pc-card { padding:var(--sp-4); }
+  .pc-peta #peta-satuan { height:300px; }
+  .pc-putus { grid-template-columns:1fr 1fr; }
+  .fd-judul-row:has(.pc-rk) { flex-direction:row; flex-wrap:wrap; }
+  .fd-judul-row:has(.pc-rk) h2 { flex:1 1 calc(100% - 40px); }
+  .fd-judul-row:has(.pc-rk) .fd-lvl { order:-1; flex-basis:auto; margin-left:auto; }
+  .pc-stat { grid-template-columns:1fr 1fr; }
+  .pc-stat strong { font-size:var(--fs-20); }
+  .pc-konten { min-width:0; max-width:none; }
+  .pc-mulai { align-self:stretch; }
+  .pc-baris-alat .fd-btn-outline { width:100%; }
+  .pc-putus-item strong { font-size:var(--fs-28); }
+  .pc-tabel, .pc-tabel tbody, .pc-tabel tr, .pc-tabel td, .pc-tabel tbody th, .pc-tabel tfoot th { display:block; }
+  .pc-tabel thead { position:absolute; left:-9999px; }
+  .pc-tabel tr { padding:var(--sp-3) 0; border-bottom:1px solid var(--c-bg); }
+  .pc-tabel tbody tr:last-child { border-bottom:0; }
+  .pc-tabel th, .pc-tabel td { padding:var(--sp-1) 0; border:0; }
+  .pc-tabel td[data-label] { display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); column-gap:var(--sp-3); text-align:right; }
+  .pc-tabel td[data-label]::before { content:attr(data-label); grid-row:1 / span 6; text-align:left; font-family:var(--font-ui); font-size:var(--fs-13); color:var(--fd-muted); }
+  .pc-tabel td[data-label] > * { grid-column:2; justify-self:end; }
+  .pc-tabel td.pc-isi[data-label] { display:block; text-align:left; }
+  .pc-tabel td.pc-isi[data-label]::before { display:block; }
+  .pc-tier-1, .pc-tier-2, .pc-tier-3 { padding-left:0 !important; }
+  .pc-tabel tfoot tr { display:flex; flex-wrap:wrap; gap:var(--sp-1) var(--sp-3); }
+  /* Baris total berlabel (Pantauan per Polda) disusun seperti baris isi, bukan sel berjajar dengan garis terputus. */
+  .pc-tabel tfoot:has(td[data-label]) { display:block; }
+  .pc-tabel tfoot tr:has(td[data-label]) { display:block; border-top:2px solid var(--fd-line); }
+  .pc-tabel tfoot tr:has(td[data-label]) > * { border-top:0; }
+}
+
+/* Tautan di daftar angka harus tampak sebagai tautan (feed.css menghitamkan tautan .fd-bars). */
+.fd a.pc-tautan, .fd .fd-bars a.pc-tautan { color:var(--fd-blue); font-weight:var(--fw-label); }
+.fd a.pc-tautan:hover { color:var(--fd-blue-dark); text-decoration:underline; }
+.pc-putus + .pc-catatan { margin-top:var(--sp-3); }
+.pc-dua { align-items:start; }
+.pc-wilayah { list-style:none; margin:2px 0 0; padding:0; display:grid; gap:var(--sp-2); }
+.pc-wilayah li { display:flex; justify-content:space-between; align-items:baseline; gap:var(--sp-3); }
+.pc-wilayah b { font-size:1.15rem; font-variant-numeric:tabular-nums; }
+
+/* Unduhan isu: semua sesuai filter, atau hanya yang dicentang di kartu. */
+.fd .pc-unduh { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--sp-3) var(--sp-4); padding:var(--sp-3) var(--sp-4); margin:0 0 var(--sp-3); }
+.fd .pc-unduh.is-pilih { background:var(--c-navy); color:#fff; border-color:var(--c-navy); }
+.fd .pc-unduh.is-pilih .pc-unduh-teks small { color:var(--c-line); }
+.fd .pc-unduh.is-pilih .fd-btn-outline { background:#fff; border-color:#fff; color:var(--c-navy); }
+.fd .pc-unduh.is-pilih .fd-btn-outline:hover { background:var(--c-blue-soft); }
+.pc-unduh-batal { min-height:44px; padding:0 var(--sp-3); border:0; background:none; color:inherit; font:inherit; font-size:var(--fs-14); font-weight:var(--fw-judul); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+.pc-unduh-batal:focus-visible { outline:2px solid #fff; outline-offset:2px; border-radius:var(--r-sm); }
+.pc-unduh-teks { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.pc-unduh-teks b { font-size:var(--fs-16); }
+.pc-unduh-teks small { font-size:var(--fs-13); color:var(--fd-muted); }
+.pc-unduh-aksi { display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-2); }
+.pc-pilih { flex:none; display:inline-grid; place-items:center; width:32px; height:32px; margin:0 calc(var(--sp-1) * -1) 0 calc(var(--sp-2) * -1); cursor:pointer; }
+.pc-pilih input { width:20px; height:20px; margin:0; accent-color:var(--c-blue); cursor:pointer; }
+.fd .pc-pilih .sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Peta satu layar: di layar lebar halaman muat tanpa gulir; peta mengisi sisa tinggi. Tinggi --pt-tinggi diisi skrip halaman. */
+.pt-kartu .pc-kepala { align-items:baseline; }
+.pt-kartu .pc-kepala p { margin:0; }
+/* Ubin angka Peta: empat kotak sama lebar, label di atas dan angka besar di bawah; seluruh kotak adalah tautan ke daftarnya. */
+.pt-angka { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--sp-3); }
+.fd a.pt-ubin { position:relative; display:flex; flex-direction:column; gap:var(--sp-2); min-width:0; padding:var(--sp-3) var(--sp-4); border:1px solid var(--fd-line); border-radius:var(--r-md); background:#fff; color:var(--fd-ink); transition:border-color var(--t-cepat) ease, box-shadow var(--t-cepat) ease; }
+.fd a.pt-ubin:hover { border-color:var(--fd-blue); box-shadow:0 4px 14px rgba(37,99,235,.12); color:var(--fd-ink); }
+.pt-ubin-label { display:flex; align-items:center; gap:var(--sp-2); font-size:var(--fs-13); font-weight:var(--fw-judul); line-height:var(--lh-rapat); color:var(--fd-muted); }
+.pt-ubin-label .pc-sw { flex:none; }
+/* Satuan dipantau = lingkaran di peta: titik berongga abu, supaya label keempat ubin mulai di garis yang sama. */
+.pc-sw-satuan { box-sizing:border-box; border:2px solid var(--c-ink-3); background:#fff; }
+.pt-ubin b { margin-top:auto; padding-right:var(--sp-6); font-weight:var(--fw-judul); line-height:var(--lh-rapat); letter-spacing:-.02em; }
+/* Panah sejajar baris angka di kanan bawah, jadi label memakai lebar penuh dan tidak patah dua baris. */
+.pt-ubin-panah { position:absolute; right:12px; bottom:17px; color:var(--c-ink-3); }
+.fd a.pt-ubin:hover .pt-ubin-panah { color:var(--fd-blue); }
+.fd a.pt-ubin.is-alarm { border-color:var(--c-kritis-bg); background:var(--c-kritis-bg); }
+.pt-ubin.is-alarm b, .pt-ubin.is-alarm .pt-ubin-label { color:var(--c-kritis-tx); }
+/* Ubin selalu sebaris (label atas, angka bawah); hanya kartu HP yang sempit jadi 2×2. Kartu = penampung ukuran. */
+:has(> .pt-angka) { container-type:inline-size; }
+@container (max-width:379px) { .pt-angka { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-2); } }
+/* Kartu tidak terlalu lebar: ubin dirapatkan dan label boleh dua baris, tingginya disamakan supaya angka sejajar. */
+@container (max-width:759px) {
+  .fd a.pt-ubin { padding:var(--sp-3) var(--sp-2); gap:2px; }
+  .pt-ubin-label { min-height:2.6em; align-items:flex-start; }
+  .pt-ubin-label .pc-sw { margin-top:.3em; }
+}
+/* Kartu paling sempit (laptop dengan kolom kanan): label dikecilkan supaya kata terpanjang muat. */
+@container (max-width:519px) { .fd a.pt-ubin { padding-inline:var(--sp-2); } .pt-ubin-label { font-size:var(--fs-12); gap:var(--sp-1); } }
+/* Ubin juga penampung: ukuran angka mengikuti lebar ubin supaya "1.234.567" tidak pernah meluber; panah hilang di ubin yang sangat sempit. */
+.fd a.pt-ubin { container-type:inline-size; }
+.pt-ubin b { font-size:clamp(14px, 16cqi, 24px); }
+@container (max-width:130px) { .pt-ubin b { padding-right:0; } .pt-ubin-panah { display:none; } }
+/* Postingan tanpa wilayah: satu baris kuning di atas peta, bukan menutupi peta. */
+.pt-tanpa { display:flex; align-items:center; justify-content:space-between; gap:var(--sp-1) var(--sp-4); flex-wrap:wrap; margin:0; padding:var(--sp-2) var(--sp-4); border:1px solid var(--c-sedang-bg); border-radius:var(--r-md); background:var(--c-sedang-bg); color:var(--c-sedang-tx); font-size:var(--fs-13); line-height:var(--lh-isi); }
+.fd .pt-tanpa a { flex:none; color:var(--c-tinggi-tx); font-weight:var(--fw-judul); }
+.pt-legenda { gap:var(--sp-1) var(--sp-4); font-size:var(--fs-13); }
+.pt-legenda b { color:var(--fd-ink); }
+.pt-legenda small { margin-left:auto; font-size:var(--fs-13); color:var(--fd-muted); }
+.pt-atensi-kepala { display:flex; flex-direction:column; gap:var(--sp-1); }
+.pt-atensi-kepala .pc-catatan { font-size:var(--fs-13); }
+.pt-atensi-kaki { display:flex; align-items:center; justify-content:space-between; gap:var(--sp-2); flex-wrap:wrap; margin:0; font-size:var(--fs-13); color:var(--fd-muted); }
+.fd button.pt-semua { margin-left:auto; padding:0; border:0; background:none; color:var(--fd-blue); font:inherit; font-size:var(--fs-13); font-weight:var(--fw-judul); cursor:pointer; min-height:24px; }
+@media (max-width:760px) { /* HP: panah disembunyikan, angka tidak perlu ruang panah. */ .pt-ubin b { padding-right:0; } .pt-ubin-panah { display:none; } .fd button.pt-semua { min-height:var(--h-44); } .pt-legenda small { margin-left:0; flex-basis:100%; } }
+.pt-bingkai { position:relative; display:flex; flex-direction:column; gap:var(--sp-2); }
+.pt-bingkai > .pc-catatan { margin:0; }
+.pt-dialog { background:#fff; color:var(--fd-ink); width:min(1100px, calc(100vw - 32px)); max-height:calc(100dvh - 48px); padding:var(--sp-5); border:0; border-radius:var(--r-lg); box-shadow:var(--sh-3); }
+.pt-dialog[open] { display:flex; flex-direction:column; gap:var(--sp-3); }
+.pt-dialog::backdrop { background:rgba(15,23,42,.45); }
+.pt-dialog-isi { overflow:auto; min-height:0; }
+/* Tepi kiri dan kanan tabel sejajar dengan judul dan tombol Tutup; ruang gulir disediakan supaya angka tidak tertutup. */
+.pt-dialog { padding:var(--sp-6) var(--sp-7); }
+.pt-dialog-isi { scrollbar-gutter:stable; }
+.pt-dialog .pc-tabel thead th:first-child, .pt-dialog .pc-tabel tbody th.pc-tier-0 { padding-left:0; }
+/* Jumlah per satuan (QC 16 Des): semua nama satuan rata kiri (tingkatnya ada di kolom Kesatuan), dan tiap baris sama tinggi:
+   sel tanpa catatan "dari … postingan" diberi baris kosong yang tak terlihat; di HP (kartu) baris kosong itu tidak dipakai. */
+.pt-dialog .pc-tabel tbody th[class*="pc-tier-"] { padding-left:0 !important; }
+.pc-kosong-baris { visibility:hidden; }
+@media (max-width:760px) { .pc-kosong-baris { display:none !important; } }
+.pt-dialog .pc-tabel tr > :last-child { padding-right:0; }
+/* Bilah cari tidak menempel ke kartu peta. */
+.pt-layar > .fd-toolbar { margin-bottom:var(--sp-4); }
+@media (min-width:1101px) and (min-height:560px) {
+  .pt-layar { display:flex; flex-direction:column; height:var(--pt-tinggi, auto); min-height:0; }
+  .pt-layar > .pc-peta { flex:1; min-height:0; align-items:stretch; margin-bottom:0; }
+  .pt-kartu { display:flex; flex-direction:column; gap:var(--sp-3); min-height:0; }
+  /* Peta tidak pernah lebih kecil dari 240px; kalau kartu tidak muat, skrip menambah tinggi halaman. */
+  .pt-bingkai { flex:1; min-height:240px; display:block; }
+  .pc-peta .pt-bingkai #peta-satuan { height:100%; min-height:240px; }
+  /* Catatan "belum ada titik" menumpang di tengah peta. */
+  .pt-bingkai > .pc-catatan { position:absolute; z-index:1; padding:var(--sp-2) var(--sp-3); border-radius:var(--r-md); background:rgba(255,255,255,.95); box-shadow:var(--sh-0); }
+  .pt-bingkai > .pt-kosong { top:50%; left:50%; transform:translate(-50%,-50%); width:min(440px, calc(100% - 40px)); }
+  .pt-atensi { min-height:0; }
+  /* Panel filter tidak boleh keluar layar karena halaman tidak bisa digulir. */
+  .pt-layar .fd-filter-panel { max-height:calc(var(--pt-tinggi, 100dvh) - 80px); overflow:auto; }
+  .pt-atensi .pc-rank { flex:1; min-height:0; overflow:auto; }
+}
+/* Layar pendek (laptop): baris peringkat dirapatkan dan catatan dipersingkat supaya lima besar tetap muat tanpa gulir. */
+@media (min-width:1101px) and (min-height:560px) and (max-height:740px) {
+  .fd .pt-atensi .pc-rank a { padding:var(--sp-1) 0; min-height:0; }
+  .pt-atensi .pc-catatan, .pt-legenda small { display:none; }
+  .pt-atensi.fd-rail-card { gap:var(--sp-2); padding:var(--sp-4) var(--sp-5); }
+  .fd a.pt-ubin { padding-block:var(--sp-2); }
+  .pt-ubin b { font-size:clamp(14px, 16cqi, 20px); }
+}
+
+/* Halaman Prioritas pimpinan: ringkasan keadaan, angka utama, tren, topik, Polda, dan isu teratas (4 Desember 2026). */
+.pm-status { padding:var(--sp-5) var(--sp-5) var(--sp-5) var(--sp-6); border-left:5px solid var(--c-rendah); border-radius:0 var(--fd-r,var(--r-lg)) var(--fd-r,var(--r-lg)) 0; }
+.pm-status.is-merah { border-left-color:var(--c-kritis); }
+.pm-status.is-oranye { border-left-color:var(--c-tinggi); }
+.pm-status h2 { margin:0 0 var(--sp-2); font-size:var(--fs-13); font-weight:var(--fw-judul); text-transform:uppercase; letter-spacing:.05em; color:var(--fd-muted); }
+.pm-status p { margin:0; font-size:var(--fs-16); line-height:var(--lh-isi); color:var(--fd-ink); max-width:95ch; }
+.pm-status b { font-weight:var(--fw-tebal); }
+.pm-angka { margin-top:var(--sp-4); grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
+.pc-putus-item.is-biru { --pc-warna:var(--c-blue); }
+.pm-dua { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:var(--sp-4); margin-top:var(--sp-4); }
+.pm-dua + .pm-dua { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+@media (max-width:1100px) { .pm-dua, .pm-dua + .pm-dua { grid-template-columns:minmax(0,1fr); } }
+.pm-legenda { display:flex; gap:var(--sp-4); font-size:var(--fs-13); color:var(--fd-muted); }
+.pm-legenda span { display:inline-flex; align-items:center; gap:var(--sp-2); }
+.pm-legenda i, .pm-tren i { display:block; }
+.pm-legenda i { width:10px; height:10px; border-radius:var(--r-xs); }
+.pm-legenda .is-tinggi, .pm-tren .is-tinggi { background:var(--c-sedang); }
+.pm-legenda .is-kritis, .pm-tren .is-kritis { background:var(--c-kritis); }
+.pm-tren { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:var(--sp-3); height:200px; align-items:end; }
+.pm-tren-kolom { display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:var(--sp-2); height:100%; }
+.pm-tren-kolom b { font-family:var(--font-angka); font-size:var(--fs-13); color:var(--fd-ink); }
+.pm-tren-batang { width:100%; max-width:46px; min-height:2px; display:flex; flex-direction:column; border-radius:var(--r-xs) var(--r-xs) 0 0; overflow:hidden; background:var(--c-line-2); }
+.pm-tren-batang i { min-height:2px; }
+.pm-tren-kolom > span:last-child { font-size:var(--fs-12); color:var(--fd-muted); white-space:nowrap; }
+.pm-tren-kolom.is-kini > span:last-child { font-weight:var(--fw-tebal); color:var(--fd-ink); }
+.pm-bilah { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--sp-3); }
+.pm-bilah li { display:grid; grid-template-columns:1fr auto; gap:var(--sp-1) var(--sp-3); font-size:var(--fs-14); }
+.pm-bilah li > a { grid-column:1 / -1; display:grid; grid-template-columns:1fr auto; gap:var(--sp-1) var(--sp-3); color:inherit; text-decoration:none; margin:calc(var(--sp-1) * -1) calc(var(--sp-2) * -1); padding:var(--sp-1) var(--sp-2); border-radius:var(--r-sm); }
+.pm-bilah li > a:hover, .pm-bilah li > a:focus-visible { background:var(--c-blue-soft); }
+.pm-bilah li > a:hover span { color:var(--c-blue); text-decoration:underline; }
+.pm-bilah b { font-family:var(--font-angka); }
+.pm-bilah i { grid-column:1 / -1; display:block; height:8px; border-radius:var(--r-xs); background:var(--c-blue); min-width:4px; }
+.fd .pc-rank .pm-isu, .pc-rank .pm-isu { display:flex; gap:var(--sp-3); align-items:flex-start; padding:var(--sp-3) 0; color:var(--fd-ink); }
+.pm-isu .pc-level { flex:none; }
+.pc-tabel td.is-merah { color:var(--c-kritis-tx); font-weight:var(--fw-tebal); }
+@media (max-width:760px) { .pc-putus.pm-angka { grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-3); } .pm-angka .pc-putus-item { padding:var(--sp-4) var(--sp-4) var(--sp-3); } .pm-angka .pc-putus-item strong { font-size:var(--fs-28); } .pm-tren { gap:var(--sp-1); } .pm-tren-kolom > span:last-child { font-size:var(--fs-12); } }
+/* Pimpinan: poin keadaan, rincian batang saat disorot (4 Desember 2026). */
+.pm-fakta { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--sp-3) var(--sp-6); }
+.pm-fakta li { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.pm-fakta li + li { border-left:1px solid var(--c-bg); padding-left:var(--sp-6); }
+.pm-fakta span { font-size:var(--fs-13); color:var(--fd-muted); }
+.pm-fakta b { font-size:var(--fs-20); font-weight:var(--fw-tebal); line-height:var(--lh-rapat); color:var(--fd-ink); }
+.pm-fakta b.is-merah { color:var(--c-kritis-tx); } .pm-fakta b.is-hijau { color:var(--c-rendah-tx); }
+.pm-fakta small { font-size:var(--fs-13); color:var(--fd-muted); }
+.pm-fakta small.is-naik { color:var(--c-kritis-tx); font-weight:var(--fw-judul); } .pm-fakta small.is-turun { color:var(--c-rendah-tx); font-weight:var(--fw-judul); }
+@media (max-width:1100px) { .pm-fakta { grid-template-columns:repeat(2,minmax(0,1fr)); } .pm-fakta li + li { border-left:0; padding-left:0; } }
+.pm-tren-kolom { position:relative; color:inherit; text-decoration:none; border-radius:var(--r-sm); }
+a.pm-tren-kolom { cursor:pointer; }
+a.pm-tren-kolom:hover .pm-tren-batang, a.pm-tren-kolom:focus-visible .pm-tren-batang { filter:brightness(.9); box-shadow:0 0 0 2px var(--fd-blue); }
+.pm-tren-info { position:absolute; z-index:5; bottom:calc(100% - 20px); left:50%; transform:translateX(-50%); width:max-content; max-width:220px; display:none; flex-direction:column; gap:var(--sp-1); padding:var(--sp-3) var(--sp-3); border-radius:var(--r-md); background:var(--c-ink); color:#fff; font-size:var(--fs-13); line-height:var(--lh-rapat); box-shadow:var(--sh-1); pointer-events:none; text-align:left; white-space:normal; }
+.pm-tren-kolom:hover .pm-tren-info, .pm-tren-kolom:focus-visible .pm-tren-info { display:flex; }
+.pm-tren-kolom:first-child .pm-tren-info { left:0; transform:none; }
+.pm-tren-kolom:last-child .pm-tren-info { left:auto; right:0; transform:none; }
+.pm-tren-info strong { font-size:var(--fs-13); }
+.pm-tren-info em { font-style:normal; display:flex; align-items:center; gap:var(--sp-2); }
+.pm-tren-info em i { width:8px; height:8px; border-radius:var(--r-xs); }
+.pm-tren-info em b { margin-left:auto; font-family:var(--font-angka); color:#fff; font-size:var(--fs-13); }
+.pm-tren-info small, .pm-tren-kolom .pm-tren-info small { color:var(--c-line); font-size:var(--fs-12); white-space:normal; font-weight:var(--fw-isi); }
+.pm-tren-info u { text-decoration:none; color:#93C5FD; font-weight:var(--fw-judul); margin-top:2px; }

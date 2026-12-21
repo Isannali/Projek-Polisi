@@ -1,0 +1,116 @@
+/* Token standar desain SAS (docs/desain/standar-desain.html). Hanya deklarasi custom property.
+   CSS halaman memakai token di blok pertama; blok "alias lama" menjaga nama lama tetap jalan selama migrasi. */
+:root {
+  /* --- Warna netral --- */
+  --c-ink: #0b1220;
+  --c-ink-2: #5b6478;
+  --c-ink-3: #94a3b8;
+  --c-line: #d6dce8;
+  --c-line-2: #e7ebf2;
+  --c-bg: #eef1f6;
+  --c-bg-2: #f7f8fb;
+  --c-card: #ffffff;
+  /* --- Merek dan aksi --- */
+  --c-navy: #0b1f4d;
+  --c-blue: #2563eb;
+  --c-blue-hover: #1d4ed8;
+  --c-blue-soft: #eef2ff;
+  /* --- Level: isi / latar lembut / teks di latar lembut --- */
+  --c-kritis: #dc2626; --c-kritis-bg: #fee2e2; --c-kritis-tx: #991b1b;
+  --c-tinggi: #ea580c; --c-tinggi-bg: #ffedd5; --c-tinggi-tx: #9a3412;
+  --c-sedang: #eab308; --c-sedang-bg: #fef9c3; --c-sedang-tx: #854d0e;
+  --c-rendah: #16a34a; --c-rendah-bg: #dcfce7; --c-rendah-tx: #166534;
+  /* --- Sentimen dan status tiket --- */
+  --c-negatif: var(--c-kritis); --c-netral: var(--c-ink-3); --c-positif: var(--c-rendah);
+  --c-terkirim: var(--c-blue); --c-diproses: var(--c-sedang); --c-validasi: #8b5cf6;
+  --c-tertangani: var(--c-rendah); --c-terlambat: var(--c-kritis);
+
+  /* --- Tipografi --- */
+  --font-ui: 'DM Sans', system-ui, sans-serif;
+  --font-angka: 'JetBrains Mono', ui-monospace, monospace;
+  --fs-12: 12px; --fs-13: 13px; --fs-14: 14px; --fs-16: 16px; --fs-20: 20px; --fs-28: 28px; --fs-36: 36px;
+  --fw-isi: 400; --fw-label: 600; --fw-judul: 700; --fw-tebal: 800;
+  --lh-angka: 1; --lh-rapat: 1.2; --lh-isi: 1.5;
+
+  /* --- Spasi --- */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 48px; --sp-9: 64px;
+  --pad-badge: 2px 8px; --pad-tooltip: 4px 8px; --pad-chip: 0 8px 0 12px;
+  --pad-seg: 4px; --pad-seg-item: 6px 12px;
+  --pad-cell: 12px; --pad-cell-rapat: 8px 12px;
+  --pad-card: 16px; --pad-card-padat: 12px 16px; --pad-card-lebar: 20px;
+  --pad-dialog-kepala: 16px 24px; --pad-dialog: 24px;
+  --pad-menu: 8px; --pad-menu-item: 8px 12px;
+
+  /* --- Radius --- */
+  --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-pill: 999px;
+
+  /* --- Bayangan --- */
+  --sh-0: 0 1px 2px rgba(11, 18, 32, 0.08);
+  --sh-1: 0 1px 2px rgba(11, 18, 32, 0.06), 0 10px 28px rgba(11, 18, 32, 0.07);
+  --sh-2: 0 12px 32px rgba(11, 18, 32, 0.16);
+  --sh-3: 0 24px 48px rgba(11, 18, 32, 0.24);
+  --sh-fokus: 0 0 0 3px rgba(37, 99, 235, 0.35);
+
+  /* --- Ukuran komponen --- */
+  --h-28: 28px; --h-32: 32px; --h-40: 40px; --h-44: 44px;
+  --ikon-16: 16px; --ikon-20: 20px; --ikon-24: 24px; --ikon-kotak: 32px;
+
+  /* --- Lapisan --- */
+  --z-dasar: 1; --z-lekat: 10; --z-menu: 30; --z-atas: 40; --z-laci: 50; --z-dialog: 60; --z-toast: 70;
+
+  /* --- Gerak (durasi saja; easing ditulis di tempat) --- */
+  --t-cepat: 150ms; --t-sedang: 250ms;
+
+  /* --- Tata letak; breakpoint 480 · 760 · 1100 · 1440 --- */
+  --lebar-maks: 1600px; --tepi-halaman: 24px; --tepi-ponsel: 16px; --gap-grid: 16px;
+}
+@media (prefers-reduced-motion: reduce) { :root { --t-cepat: 0ms; --t-sedang: 0ms; } }
+
+/* Alias lama: nama yang masih dipakai CSS halaman, diarahkan ke token standar. */
+:root {
+  --navy-950: var(--c-navy); --navy-900: var(--c-navy); --navy-800: var(--c-navy); --navy-deep: var(--c-navy); --navy-mid: var(--c-navy);
+  --blue-700: var(--c-blue-hover); --blue-600: var(--c-blue-hover); --blue-500: var(--c-blue); --blue-400: var(--c-blue);
+  --blue-100: var(--c-blue-soft); --blue-50: var(--c-blue-soft);
+  --accent-blue: var(--c-blue); --accent-blue-dark: var(--c-blue-hover);
+  --red-700: var(--c-kritis-tx); --red-600: var(--c-kritis); --red-500: var(--c-kritis);
+  --danger-text: var(--c-kritis-tx); --danger-bg: var(--c-kritis-bg); --danger-border: var(--c-kritis-bg);
+  --gold-600: #a9792c; --gold-500: var(--c-sedang); --gold-300: #fcd34d;
+  --amber-700: var(--c-sedang-tx); --amber-600: var(--c-sedang-tx); --amber-500: var(--c-sedang);
+  --warn-bg: var(--c-sedang-bg); --warn-text: var(--c-sedang-tx); --warn-text-dark: var(--c-sedang-tx);
+  --accent-orange: var(--c-tinggi);
+  --green-700: var(--c-rendah-tx); --green-600: var(--c-rendah); --green-500: var(--c-rendah); --success-bg: var(--c-rendah-bg);
+  --info-bg: var(--c-blue-soft); --info-bg-soft: var(--c-blue-soft); --info-border: #93c5fd;
+  --white: #ffffff;
+  --ink-900: var(--c-ink); --text-slate-strong: var(--c-ink);
+  --ink-700: var(--c-ink); --text-slate-body: var(--c-ink);
+  --ink-600: var(--c-ink-2); --ink-400: var(--c-ink-2); --text-slate: var(--c-ink-2); --text-slate-muted: var(--c-ink-2);
+  --ink-200: var(--c-line);
+  --line-200: var(--c-line-2); --line-100: var(--c-line-2); --divider-cool: var(--c-line-2); --divider-soft: var(--c-line-2); --border-slate-200: var(--c-line-2);
+  --border-slate: var(--c-line); --border-cool: var(--c-line);
+  --surface: var(--c-bg); --surface-alt: var(--c-bg); --surface-slate-100: var(--c-bg);
+  --surface-card: var(--c-card); --surface-slate-50: var(--c-bg-2); --surface-cool: var(--c-bg-2);
+
+  --font-display: var(--font-ui); --font-body: var(--font-ui);
+  --fs-display: var(--fs-36); --fs-h1: var(--fs-28); --fs-h2: var(--fs-20); --fs-h3: var(--fs-20);
+  --fs-body-lg: var(--fs-16); --fs-body: var(--fs-14); --fs-small: var(--fs-14); --fs-meta: var(--fs-13); --fs-caption: var(--fs-12);
+
+  --radius-sm: var(--r-sm); --radius-md: var(--r-lg); --radius-lg: var(--r-lg); --radius-pill: var(--r-pill);
+  --shadow-sm: var(--sh-0); --shadow-md: var(--sh-1); --shadow-lg: var(--sh-3);
+  --transition-fast: var(--t-cepat) ease-out; --transition-med: var(--t-sedang) ease-out;
+
+  --st-sent: var(--c-terkirim); --st-work: var(--c-diproses); --st-check: var(--c-validasi);
+  --st-done: var(--c-tertangani); --st-late: var(--c-terlambat);
+
+  --grad-navy: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy) 46%, var(--c-blue-hover) 100%);
+  --grad-blue: linear-gradient(120deg, var(--c-blue-hover) 0%, var(--c-blue) 100%);
+  --grad-gold: linear-gradient(120deg, #a9792c 0%, #fcd34d 100%);
+  --grad-tech: linear-gradient(145deg, var(--c-navy) 0%, var(--c-blue-hover) 38%, var(--c-blue) 70%, #4a94e8 100%);
+  --grad-fire: linear-gradient(120deg, var(--c-kritis-tx) 0%, var(--c-sedang) 100%);
+  --grad-flag: linear-gradient(90deg, var(--c-kritis) 0%, var(--c-kritis) 32%, #ffffff 32%, #ffffff 68%, var(--c-kritis) 68%, var(--c-kritis) 100%);
+  --grad-emerald: linear-gradient(120deg, var(--c-rendah) 0%, var(--c-rendah) 100%);
+  --glow-gold: radial-gradient(circle, rgba(201,154,62,0.45), transparent 70%);
+  --glow-red: radial-gradient(circle, rgba(194,32,46,0.4), transparent 70%);
+  --glow-blue: radial-gradient(circle, rgba(74,148,232,0.45), transparent 70%);
+  --pattern-dots: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1.4px);
+  --pattern-dots-dark: radial-gradient(rgba(10,27,61,0.08) 1px, transparent 1.4px);
+}

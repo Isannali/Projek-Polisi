@@ -1,0 +1,57 @@
+/* ===========================================================
+   SENLERT — Halaman publik /kegiatan/{slug} (kegiatan.blade.php)
+   Memakai token dari tokens.css. Hanya kepala situs dan bagian
+   isi; sisa gaya landing lama sudah dibuang.
+   =========================================================== */
+
+.public-site {
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --grad-navy: linear-gradient(135deg, var(--c-navy) 0%, var(--c-navy) 55%, var(--c-blue-hover) 100%);
+  --grad-blue: linear-gradient(120deg, var(--c-blue-hover) 0%, var(--c-blue) 100%);
+  --grad-gold: var(--c-blue);
+}
+
+.brand-word {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-judul);
+  font-size: var(--fs-h3);
+  letter-spacing: 0.06em;
+  line-height: var(--lh-angka);
+  color: var(--navy-900);
+}
+.brand-word b { color: var(--blue-500); font-weight: var(--fw-judul); }
+
+.brand { display: inline-flex; align-items: center; gap: var(--sp-3); }
+
+/* --- Header --- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-100);
+}
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: 72px;
+  padding-block: var(--sp-3);
+}
+
+.header-cta { display: flex; align-items: center; gap: var(--sp-2); flex-shrink: 0; }
+
+/* --- Section umum --- */
+.section { padding: 96px 0; background: var(--surface-card); }
+
+@media (max-width:760px) {
+  .container { padding: 0 var(--sp-4); }
+  .site-header .container { gap: var(--sp-2); padding-block: var(--sp-3); }
+  .section { padding: var(--sp-8) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

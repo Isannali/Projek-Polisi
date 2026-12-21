@@ -1,0 +1,12 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {},
+    "devDependencies": {
+        "playwright": "^1.49.1"
+    },
+    "overrides": {
+        "zod": "^4.6.6"
+    }
+}

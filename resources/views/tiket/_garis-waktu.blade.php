@@ -1,0 +1,2 @@
+{{-- Garis waktu PDF respon. $butir: daftar ['judul', 'waktu' (teks), 'catatan' (boleh kosong)]. Garis penghubung = gambar latar 1 piksel di sel penanda. --}}
+<table class="timeline">@foreach($butir as $b)<tr><td class="marker{{ $loop->last ? ' akhir' : '' }}"><span class="dot"></span></td><td class="event"><p class="event-title">{{ $b['judul'] }}</p><p class="event-time">{{ $b['waktu'] }}</p>@if(! empty($b['catatan']))<p class="event-note">{{ $b['catatan'] }}</p>@endif</td></tr>@endforeach</table>

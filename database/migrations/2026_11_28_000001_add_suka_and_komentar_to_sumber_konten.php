@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('sumber_konten', function (Blueprint $table) {
+            $table->unsignedBigInteger('jumlah_suka')->nullable()->after('engagement');
+            $table->unsignedBigInteger('jumlah_komentar')->nullable()->after('jumlah_suka');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('sumber_konten', function (Blueprint $table) {
+            $table->dropColumn(['jumlah_suka', 'jumlah_komentar']);
+        });
+    }
+};

@@ -1,0 +1,32 @@
+{
+	email {$POLISI_ACME_EMAIL:admin@localhost}
+}
+
+# www dan ews dialihkan ke domain utama, tempat aplikasi dilayani.
+www.{$POLISI_DOMAIN:localhost}, ews.{$POLISI_DOMAIN:localhost} {
+	redir https://{$POLISI_DOMAIN:localhost}{uri} permanent
+}
+
+{$POLISI_DOMAIN:localhost} {
+	root * /var/www/html/public
+	encode gzip
+	# Berkas statis yang tautannya bernomor versi (?v=) boleh disimpan browser sehari: tautannya berganti saat isinya berganti.
+	# Sengaja sehari dan tanpa "immutable": saat deploy, kontainer web lama bisa sebentar melayani tautan versi baru.
+	# Yang tanpa ?v= tetap ditanyakan ulang ke server.
+	@berversi {
+		path /assets/*
+		query v=*
+	}
+	header @berversi Cache-Control "public, max-age=86400"
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	php_fastcgi app:9000
+	file_server
+}

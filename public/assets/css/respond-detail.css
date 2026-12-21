@@ -1,0 +1,94 @@
+/* Detail respond: kepala, kotak giliran, tab bagian, dan rel kanan. Hanya dimuat di tiket/show. */
+.tk-detail-ref .tk-detail-columns{grid-template-columns:minmax(0,1fr) 340px}
+.tk-detail-ref .tk-detail-primary{grid-column:auto}
+/* Layar sempit: kotak giliran tetap paling atas, lalu Tindakan lain (order:-1 dari u-tiket.css), lalu tab dan kartu lain. */
+@media(max-width:1100px){.tk-detail-ref .tk-detail-columns{grid-template-columns:1fr}.tk-detail-ref .tk-detail-primary{display:contents}.tk-detail-ref .rc-giliran{order:-2}}
+.tk-detail-ref .rc-giliran{display:flex;flex-direction:column;gap:var(--sp-4)}
+.tk-detail-ref .rc-giliran .rc-status{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tk-detail-ref .rc-giliran .rc-langkah{padding:0;border:0;background:transparent}
+.tk-detail-ref .rc-giliran .rc-langkah-judul{font-size:var(--fs-20)}
+@media(max-width:760px){.tk-detail-ref .rc-giliran .rc-status{grid-template-columns:1fr}}
+
+
+.tk-detail-ref .tk-tabs{display:flex;flex-wrap:wrap;gap:var(--sp-1);padding:var(--sp-1);border-radius:var(--r-lg);background:var(--c-line-2)}
+.tk-detail-ref .tk-tabs[hidden],.tk-detail-ref .tk-panel[hidden],.tk-detail-ref .tk-ref-section[hidden]{display:none}
+.tk-detail-ref .tk-tabs [role=tab]{flex:1 1 auto;min-height:44px;margin:0;padding:0 var(--sp-4);border:0;border-radius:var(--r-md);background:transparent;color:var(--c-ink-2);font-size:var(--fs-14);font-weight:var(--fw-label);display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);cursor:pointer;box-shadow:none}
+.tk-detail-ref .tk-tabs [role=tab]:hover{background:rgba(255,255,255,.6);color:var(--c-navy)}
+.tk-detail-ref .tk-tabs [role=tab][aria-selected=true]{background:#fff;color:var(--c-navy);box-shadow:0 1px 3px rgba(11,31,77,.12)}
+.tk-detail-ref .tk-tabs [role=tab]:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+.tk-detail-ref .tk-panel{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+
+.tk-detail-ref .rc-sisa{display:flex;flex-direction:column;gap:2px;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-lg);background:rgba(255,255,255,.08)}
+.tk-detail-ref .rc-sisa-label{font-size:var(--fs-12);font-weight:var(--fw-judul);letter-spacing:.04em;text-transform:uppercase;color:var(--c-sedang)}
+.tk-detail-ref .rc-sisa b{font-size:var(--fs-20);font-weight:var(--fw-tebal);color:#fff}
+.tk-detail-ref .rc-sisa.is-lewat{background:rgba(240,68,56,.18)}
+.tk-detail-ref .rc-sisa.is-lewat b{color:#FDA29B}
+/* Tab Bukti: dua kartu tahap; form unggah terbuka dari tombol "Unggah bukti awal/akhir". */
+.tk-detail-ref .tk-bukti-dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-4)}
+@media(max-width:760px){.tk-detail-ref .tk-bukti-dua{grid-template-columns:1fr}}
+.tk-detail-ref .tk-bukti-tahap-kartu{display:flex;flex-direction:column;gap:var(--sp-3)}
+.tk-detail-ref .tk-bukti-tahap-kepala{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2)}
+.tk-detail-ref .tk-bukti-tahap-kepala .tk-ref-heading{margin:0}
+.tk-detail-ref .tk-bukti-status{font-size:var(--fs-12);font-weight:var(--fw-judul);padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);background:var(--c-bg);color:var(--c-ink);white-space:nowrap}
+.tk-detail-ref .tk-bukti-status.is-ok{background:var(--c-rendah-bg);color:var(--c-rendah-tx)}
+.tk-detail-ref .tk-bukti-status.is-sebagian{background:var(--c-tinggi-bg);color:var(--c-tinggi-tx)}
+.tk-detail-ref .tk-bukti-unggah{align-self:flex-start}
+.tk-detail-ref .tk-draf-baris{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;justify-content:space-between}
+.tk-detail-ref .tk-draf-baris>div{flex:1 1 320px}
+
+/* Unggah bukti: kartu tahap bernomor + satu dialog yang modenya mengikuti tombol pembuka. */
+.tk-detail-ref .tk-tahap-kartu{min-width:0}
+.tk-detail-ref .tk-tahap-kepala,.tk-detail-ref .tk-tahap-kartu .tk-bukti-tahap-kepala{justify-content:flex-start}
+.tk-tahap-no{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;border-radius:50%;background:#1E3A8A;color:#fff;font-size:13px;font-weight:800}
+.tk-syarat{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#334155}
+.tk-syarat li{display:flex;align-items:center;gap:8px}
+.tk-syarat li::before{content:"";flex:none;width:16px;height:16px;box-sizing:border-box;border:2px solid #CBD5E1;border-radius:50%}
+.tk-syarat li.is-ok::before{border-color:#16A34A;background:#16A34A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.7 2.7L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.tk-detail-ref .tk-bukti-status.is-kunci{background:#E2E8F0;color:#475569}
+.tk-tahap-aksi{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.tk-tahap-aksi .fd-btn:disabled{opacity:.55;cursor:not-allowed}
+.tk-kunci-ket{margin:0}
+.tk-kunci-ket::before{content:"\1F512\FE0E";margin-right:6px}
+
+.tk-unggah-dialog[data-tahap="respons"] [data-untuk="penyelesaian"],.tk-unggah-dialog[data-tahap="penyelesaian"] [data-untuk="respons"]{display:none}
+.tk-unggah-dialog{width:min(720px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:16px;background:#fff;color:#0f172a;box-shadow:0 24px 64px rgba(15,23,42,.28)}
+.tk-unggah-dialog[open]{display:flex;flex-direction:column}
+.tk-unggah-dialog::backdrop{background:rgba(15,23,42,.55)}
+.tk-unggah-kepala{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid #E2E8F0}
+.tk-unggah-kepala h2{margin:0;font-size:18px;font-weight:800;color:#102a63}
+.tk-unggah-form{display:flex;flex-direction:column;flex:1;min-height:0}
+.tk-unggah-isi{flex:1;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.tk-unggah-isi>label{font-size:13px;font-weight:700;color:#334155}
+.tk-unggah-isi textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:9px;font:14px/1.5 inherit;resize:vertical}
+.tk-unggah-syarat{margin:0;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#334155}
+.tk-unggah-syarat small{font-size:12px;color:#526077}
+.tk-unggah-kaki{display:flex;justify-content:flex-end;gap:8px;padding:16px 24px;border-top:1px solid #E2E8F0}
+.tk-unggah-dialog .tk-tindakan{margin:0;padding:0;border:0;min-width:0}
+.tk-unggah-dialog .tk-tindakan legend,.tk-contoh-judul{padding:0;margin-bottom:6px;font-size:13px;font-weight:700;color:#334155}
+.tk-contoh-judul{display:block}
+.tk-pil-baris{display:flex;flex-wrap:wrap;gap:8px}
+.tk-pil{position:relative;display:inline-flex}
+.tk-pil span,.tk-contoh-pil{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;box-sizing:border-box;border:1px solid #CBD5E1;border-radius:999px;background:#fff;color:#334155;font:600 13px 'Plus Jakarta Sans',system-ui,sans-serif;cursor:pointer}
+.tk-pil span:hover,.tk-contoh-pil:hover{background:#EFF6FF;border-color:#93B4FF;color:#1E3A8A}
+.tk-pil input:checked+span{background:#EFF6FF;border-color:#1E3A8A;color:#1E3A8A}
+.tk-pil input:focus-visible+span,.tk-contoh-pil:focus-visible{outline:2px solid #1E5EFF;outline-offset:2px}
+.tk-unggah-dialog .galat{color:#B91C1C;font-size:13px}
+@media(max-width:760px){
+  .tk-unggah-dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}
+  .tk-unggah-kepala,.tk-unggah-isi,.tk-unggah-kaki{padding-left:16px;padding-right:16px}
+  .tk-unggah-kaki .fd-btn{flex:1}
+}
+/* Kepala kartu tahap: nomor + judul satu baris, pil status selalu di baris kedua, rata kiri (sama di semua lebar). */
+.tk-detail-ref .tk-tahap-kartu .tk-bukti-tahap-kepala{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:8px}
+.tk-detail-ref .tk-tahap-kartu .tk-bukti-tahap-kepala .tk-bukti-status{grid-column:1 / -1;justify-self:start;margin:0}
+
+.tk-bukti-hapus{display:block;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#B91C1C;font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;text-align:left;cursor:pointer}
+.tk-bukti-hapus:hover{background:#FEF2F2}
+.tk-bukti-hapus:focus-visible{outline:2px solid #B91C1C;outline-offset:2px}
+.tk-hapus-dialog{width:min(440px,calc(100vw - 32px));padding:0;border:0;border-radius:16px;background:#fff;color:#0f172a;box-shadow:0 24px 64px rgba(15,23,42,.28)}
+.tk-hapus-dialog::backdrop{background:rgba(15,23,42,.55)}
+.tk-hapus-dialog .tk-unggah-kaki .fd-btn{min-width:96px}
+.tk-hapus-teks{margin:0;font-size:14px;line-height:1.5;color:#334155}
+.tk-hapus-teks small{display:block;margin-top:4px;font-size:12px;color:#B91C1C}
+.tk-hapus-dialog .fd-btn-bahaya{background:#B91C1C;border-color:#B91C1C;color:#fff}
+.tk-hapus-dialog .fd-btn-bahaya:hover{background:#991B1B;border-color:#991B1B}

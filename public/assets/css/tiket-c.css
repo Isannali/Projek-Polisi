@@ -1,0 +1,165 @@
+/* Daftar menu Tiket gaya C (Tiket, Baru masuk, Lewat SLA, Hoaks). Kerangka, bilah alat, dan baris hasil di gaya-c.css; kartu dasar di feed.css. */
+.tc-hasil { display:flex; align-items:center; gap:var(--sp-3) var(--sp-4); flex-wrap:wrap; }
+.tc-hasil > .fd-hasil { flex:1 1 320px; }
+.tc-hasil-aksi { display:flex; gap:var(--sp-2); flex-wrap:wrap; }
+.fd .fd-pill.tc-pill-merah:not(.is-aktif) { border-color:var(--c-kritis-bg); color:var(--c-kritis-tx); }
+
+/* Daftar baris: satu kartu, satu tautan utama per baris */
+.tc-daftar { overflow:hidden; }
+.tc-kepala, .tc-baris { display:grid; grid-template-columns:minmax(0,1fr) 170px 170px; gap:var(--sp-2) var(--sp-4); align-items:center; padding:var(--sp-3) var(--sp-5); }
+/* Judul kolom "Sisa waktu penanganan" muat satu baris; di ponsel baris jadi kartu. */
+@media (min-width:761px) { .tc-baris:not(.has-aksi), .tc-kepala:not(.has-aksi) { grid-template-columns:minmax(0,1fr) 170px 220px; } }
+.tc-kepala:not(.has-aksi) > span { white-space:nowrap; }
+.tc-baris.has-aksi, .tc-kepala.has-aksi { grid-template-columns:minmax(0,1fr) 160px 160px 190px; }
+.tc-kepala { padding-top:var(--sp-4); padding-bottom:var(--sp-2); font-size:var(--fs-12); font-weight:var(--fw-tebal); letter-spacing:.08em; text-transform:uppercase; color:var(--fd-muted); }
+.tc-baris { border-top:1px solid var(--c-bg); box-shadow:inset 4px 0 0 var(--tc-lvl,var(--c-line)); }
+.tc-baris.lvl-kritis { --tc-lvl:var(--c-kritis); }
+.tc-baris.lvl-tinggi { --tc-lvl:var(--c-tinggi); }
+.tc-baris.lvl-sedang { --tc-lvl:var(--c-sedang); }
+.tc-baris.lvl-rendah { --tc-lvl:#7D9CFF; }
+.tc-baris.is-dipilih { background:var(--c-blue-soft); }
+.tc-utama { min-width:0; display:flex; flex-direction:column; gap:var(--sp-1); }
+.fd a.tc-judul { font-size:var(--fs-16); font-weight:var(--fw-judul); color:var(--fd-ink); overflow-wrap:anywhere; text-decoration:underline; text-decoration-color:var(--c-line); text-underline-offset:3px; }
+.fd a.tc-judul:hover { color:var(--fd-blue-dark); text-decoration-color:currentColor; }
+.tc-meta { font-size:var(--fs-13); color:var(--fd-muted); overflow-wrap:anywhere; }
+.tc-tanda { display:inline-flex; margin-left:var(--sp-2); padding:1px var(--sp-2); border-radius:var(--r-pill); background:var(--c-sedang-bg); color:var(--c-sedang-tx); font-size:var(--fs-12); font-weight:var(--fw-judul); }
+.tc-st { display:inline-flex; padding:var(--sp-1) var(--sp-3); border-radius:var(--r-pill); font-size:var(--fs-12); font-weight:var(--fw-judul); background:var(--c-bg); color:var(--c-ink); }
+.tc-st.st-sent { background:var(--c-blue-soft); color:var(--c-blue-hover); }
+.tc-st.st-work { background:var(--c-sedang-bg); color:var(--c-sedang-tx); }
+.tc-st.st-check { background:var(--fd-navy); color:#fff; }
+.tc-st.st-done { background:var(--c-rendah-bg); color:var(--c-rendah-tx); }
+.tc-st.st-late { background:var(--c-kritis-bg); color:var(--c-kritis-tx); }
+.tc-sla { font:600 13px 'JetBrains Mono',ui-monospace,monospace; color:var(--fd-ink); min-width:0; }
+.tc-sla.is-lewat { color:var(--c-kritis-tx); }
+.tc-aksi { display:flex; justify-content:flex-end; align-items:center; gap:var(--sp-2) var(--sp-4); flex-wrap:wrap; }
+/* Tombol aksi bertumpuk: lebar mengikuti tombol terlebar, tinggi tombol garis sama dengan tombol utama. */
+@media (min-width:761px) { .tc-aksi.tc-aksi-tumpuk { display:grid; justify-content:end; gap:var(--sp-2); } .tc-aksi .fd-btn-outline { height:var(--h-44); } }
+.tc-aksi form { margin:0; }
+/* partials.bilah-sla */
+.tc-sla .tk-ref-bar { height:5px; margin-top:var(--sp-2); border-radius:var(--r-xs); background:var(--c-line-2); overflow:hidden; }
+.tc-sla .tk-ref-bar i { display:block; height:100%; border-radius:var(--r-xs); background:#93B4FF; }
+.tc-sla .tk-ref-bar i.dekat { background:var(--c-sedang); }
+.tc-sla .tk-ref-bar i.lewat { background:var(--c-kritis-tx); }
+.fd .legenda-sla { display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-1) var(--sp-4); margin-block:0; color:var(--fd-muted); font-size:var(--fs-13); }
+.fd .legenda-sla-judul { font-weight:var(--fw-judul); }
+.fd .legenda-sla span:not(.legenda-sla-judul) { display:inline-flex; align-items:center; gap:var(--sp-2); }
+.fd .legenda-sla i { width:14px; height:6px; border-radius:var(--r-xs); }
+.tc-daftar .fd-kosong { box-shadow:none; }
+
+/* Rel kanan: tiket terpilih dan keputusannya (Baru masuk, Lewat SLA) */
+.tc-grid { display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:var(--sp-4); align-items:start; }
+.tc-grid > * { min-width:0; }
+.tc-kiri, .tc-rel { display:flex; flex-direction:column; gap:var(--sp-4); }
+.tc-kartu { padding:var(--sp-5) var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-3); }
+.tc-kartu h2 { margin:0; font-family:inherit; font-size:var(--fs-20); font-weight:var(--fw-tebal); line-height:var(--lh-rapat); overflow-wrap:anywhere; }
+.tc-kartu h3 { margin:var(--sp-1) 0 0; font-size:var(--fs-14); font-weight:var(--fw-tebal); }
+.tc-kartu p { margin:0; overflow-wrap:anywhere; }
+.tc-label { display:flex; gap:var(--sp-2); flex-wrap:wrap; align-items:center; font-size:var(--fs-13); color:var(--fd-muted); }
+.tc-fakta { display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3) var(--sp-4); margin:0; }
+.tc-fakta div { min-width:0; }
+.tc-fakta dt { font-size:var(--fs-12); font-weight:var(--fw-judul); color:var(--fd-muted); }
+.tc-fakta dd { margin:2px 0 0; font-size:var(--fs-14); overflow-wrap:anywhere; }
+.tc-catatan { padding:var(--sp-3) var(--sp-3); border-radius:var(--r-md); background:var(--c-tinggi-bg); color:var(--c-sedang-tx); font-size:var(--fs-14); }
+.tc-form { display:flex; flex-wrap:wrap; gap:var(--sp-2); align-items:center; padding-top:var(--sp-3); border-top:1px solid var(--c-bg); }
+.tc-form > b, .tc-form > label { flex:1 0 100%; font-size:var(--fs-14); }
+.tc-form > span { flex:1 0 100%; font-size:var(--fs-13); color:var(--fd-muted); }
+.tc-form select, .tc-form input:not([type="hidden"]) { flex:1 1 200px; min-width:0; height:var(--h-44); padding:0 var(--sp-3); border-radius:var(--r-md); border:1px solid var(--fd-line); background:#fff; font:inherit; font-size:var(--fs-14); color:var(--fd-ink); box-sizing:border-box; }
+.fd .fd-btn-bahaya { background:var(--c-kritis-tx); color:#fff; }
+.fd .fd-btn-bahaya:hover { background:var(--c-kritis-tx); }
+.fd .fd-btn[disabled] { opacity:.55; cursor:not-allowed; }
+.tc-tabel { width:100%; border-collapse:collapse; font-size:var(--fs-14); }
+.tc-tabel th { text-align:left; font-size:var(--fs-12); font-weight:var(--fw-judul); color:var(--fd-muted); padding:var(--sp-2) 0; }
+.tc-tabel td { padding:var(--sp-2) 0; border-top:1px solid var(--c-bg); }
+.tc-tabel .r { text-align:right; }
+.tc-jam { font-variant-numeric:tabular-nums; font-size:var(--fs-36); font-weight:var(--fw-tebal); color:var(--c-kritis-tx); line-height:var(--lh-angka); }
+
+/* Tangga eskalasi */
+.tc-tangga { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--sp-3); }
+.tc-tangga li { display:grid; grid-template-columns:48px 12px minmax(0,1fr); gap:var(--sp-3); align-items:start; font-size:var(--fs-14); }
+.tc-tangga time { font:600 12px 'JetBrains Mono',ui-monospace,monospace; color:var(--fd-muted); padding-top:2px; }
+.tc-tangga i { width:12px; height:12px; margin-top:var(--sp-1); border-radius:50%; background:var(--c-line); }
+.tc-tangga .done i { background:var(--c-rendah); }
+.tc-tangga .current i { background:var(--c-kritis); box-shadow:0 0 0 4px var(--c-kritis-bg); }
+.tc-tangga span { display:block; font-size:var(--fs-13); color:var(--fd-muted); }
+.tc-riwayat { display:flex; flex-direction:column; gap:var(--sp-2); font-size:var(--fs-13); }
+.tc-riwayat time { font-family:var(--font-angka); color:var(--fd-muted); margin-right:var(--sp-2); }
+.tc-aturan { margin:0; padding-left:var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-2); font-size:var(--fs-14); }
+.tc-aturan span { color:var(--fd-muted); }
+.tc-galat { padding:var(--sp-3) var(--sp-4); border-radius:var(--r-md); background:var(--c-kritis-bg); color:var(--c-kritis-tx); font-weight:var(--fw-judul); }
+.tc-galat-bidang { display:block; margin-top:var(--sp-1); color:var(--c-kritis-tx); font-size:var(--fs-13); font-weight:var(--fw-label); }
+.tc-bawah { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:var(--sp-4); align-items:stretch; }
+.tc-bawah .tc-kartu > p.fd-muted { font-size:var(--fs-14); }
+.tc-daftar-kaki { padding:var(--sp-3) var(--sp-5); }
+
+/* WA Center (Baru masuk) */
+.tc-wa-pesan { padding:var(--sp-3) 0; border-top:1px solid var(--c-bg); display:flex; flex-direction:column; gap:var(--sp-2); font-size:var(--fs-14); }
+.tc-wa-pesan p { white-space:pre-line; overflow-wrap:anywhere; }
+.tc-wa-baris { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--sp-2); align-items:center; }
+.tc-wa-baris time { font-size:var(--fs-13); color:var(--fd-muted); }
+.tc-wa-nomor { display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--sp-2); align-items:center; padding:var(--sp-2) 0; border-top:1px solid var(--c-bg); font-size:var(--fs-14); }
+.tc-wa-nomor form { margin:0; }
+.tc-wa-daftar { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:var(--sp-3); align-items:end; }
+.tc-wa-daftar label { display:grid; gap:var(--sp-1); font-size:var(--fs-13); font-weight:var(--fw-label); color:var(--fd-muted); }
+.tc-wa-daftar select, .tc-wa-daftar input { height:var(--h-44); padding:0 var(--sp-3); border-radius:var(--r-md); border:1px solid var(--fd-line); font:inherit; font-size:var(--fs-14); color:var(--fd-ink); background:#fff; }
+.tc-wa-status { display:inline-flex; align-items:center; gap:var(--sp-2); font-size:var(--fs-13); font-weight:var(--fw-judul); color:var(--fd-muted); }
+.tc-wa-status::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--c-line); }
+.tc-wa-status.is-aktif::before { background:var(--c-rendah); }
+
+@media (max-width:1100px) {
+  .tc-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:760px) {
+  .tc-kepala, .tc-kepala.has-aksi { display:none; }
+  .tc-baris, .tc-baris.has-aksi { grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:var(--sp-4) var(--sp-4) var(--sp-4) var(--sp-5); gap:var(--sp-3) var(--sp-3); }
+  .tc-utama, .tc-aksi { grid-column:1 / -1; }
+  .tc-aksi { justify-content:stretch; }
+  .tc-aksi > *, .tc-aksi .fd-btn { width:100%; }
+  .tc-hasil-aksi { width:100%; }
+  .tc-hasil-aksi .fd-btn { flex:1 1 auto; height:var(--h-44); }
+  .tc-kartu { padding:var(--sp-4); }
+  .tc-fakta { grid-template-columns:1fr; }
+  .tc-form .fd-btn { width:100%; }
+}
+.tc-gambar-baris { display:flex; gap:var(--sp-3); align-items:center; min-width:0; }
+.tc-gambar { display:block; width:44px; height:44px; flex:none; overflow:hidden; border-radius:var(--r-md); }
+.tc-gambar svg, .tc-gambar img { display:block; width:100% !important; height:100% !important; }
+@media (max-width:760px) { .tc-gambar-baris { grid-column:1 / -1; align-items:flex-start; } .tc-gambar { width:36px; height:36px; } }
+/* HP: pil status dan sisa waktu sejajar dengan teks tiket, bukan dengan gambar di kirinya (36px gambar + 12px jarak).
+   Baris diberi indentasi 48px dan gambar ditarik keluar; bila pil status panjang, sisa waktu turun ke baris sendiri. */
+@media (max-width:760px) {
+  .tc-baris:has(> .tc-gambar-baris) { display:flex; flex-wrap:wrap; padding-left:var(--sp-9); }
+  .tc-baris > .tc-gambar-baris { flex:0 0 calc(100% + 48px); margin-left:calc(var(--sp-8) * -1); }
+  .tc-gambar-baris + div { flex:none; }
+  .tc-gambar-baris ~ .tc-sla { flex:1 1 130px; }
+}
+/* Daftar di samping rel: judul selebar baris, status dan SLA di bawahnya, tombol di kanan. */
+@media (min-width:761px) {
+  .tc-grid .tc-kepala { display:none; }
+  .tc-grid .tc-baris.has-aksi { grid-template-columns:minmax(0,170px) minmax(0,1fr) auto; }
+  .tc-grid .tc-baris.has-aksi > .tc-utama { grid-column:1 / 3; }
+  .tc-grid .tc-baris.has-aksi > .tc-aksi { grid-column:3; grid-row:1 / 3; }
+}
+
+/* Eskalasi: sisa waktu menempel di kanan pil status (jarak 16px sama dengan daftar Tiket), di semua lebar. */
+.es-grid .tc-baris.has-aksi { grid-template-columns:auto minmax(0,1fr) auto; }
+
+/* Eskalasi layar lebar: daftar dan rincian sama lebar, masing-masing bergulir sendiri dalam satu layar. */
+@media (min-width:1101px) {
+  .tc-grid.es-grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .es-grid > * { max-height:calc(100dvh - 280px); overflow-y:auto; scrollbar-gutter:stable; overscroll-behavior:contain; }
+  .es-grid > .tc-rel { padding:var(--sp-1) var(--sp-2) var(--sp-4); margin:calc(var(--sp-1) * -1) calc(var(--sp-2) * -1) 0; }
+}
+
+/* Daftar tiket: lencana level selalu di baris sendiri di bawah judul; tiket selesai diredupkan supaya yang masih berjalan menonjol. */
+.tc-judul-baris { display:flex; flex-direction:column; gap:var(--sp-2); align-items:flex-start; }
+.tc-lvl { height:22px; padding:0 var(--sp-2); font-size:var(--fs-12); border-radius:var(--r-sm); }
+.tc-baris.is-selesai { background:var(--c-bg-2); }
+.fd .tc-baris.is-selesai a.tc-judul { font-weight:var(--fw-label); color:var(--c-ink-2); }
+.tc-baris.is-selesai .tc-gambar { opacity:.6; }
+
+/* Seluruh baris daftar Tiket bisa disentuh, bukan hanya judulnya (4 Des 2026). */
+.tc-baris-klik { position:relative; cursor:pointer; transition:background-color var(--t-cepat); }
+.tc-baris-klik:hover { background:var(--c-bg-2); }
+.fd .tc-baris-klik a.tc-judul::after { content:""; position:absolute; inset:0; }
+.fd .tc-baris-klik a.tc-judul:focus-visible { outline:none; }
+.tc-baris-klik:has(a.tc-judul:focus-visible) { outline:3px solid #7D9CFF; outline-offset:-3px; }

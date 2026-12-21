@@ -1,0 +1,1 @@
+<span class="fd-why">@foreach ($alasan as $a)<span class="fd-chip-alasan{{ str_starts_with($a, 'skor Potensi Viral') ? ' is-skor' : '' }}{{ str_ends_with($a, 'tanpa data') ? ' is-kosong' : '' }}">{{ ucfirst($a) }}</span>@endforeach</span>

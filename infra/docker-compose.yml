@@ -1,0 +1,89 @@
+# Satu server utama (PRD bagian 13.2). Stack berjalan lewat `docker compose --env-file infra/.env.production`.
+name: polisi
+
+services:
+  postgres:
+    # Sama dengan versi Neon produksi (18), supaya dump bisa dipulihkan tanpa turun versi.
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      # Image 18 menyimpan data di /var/lib/postgresql/18/docker, jadi volume dipasang di induknya.
+      - polisi_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: infra/docker/app.Dockerfile
+    image: polisi-app:local
+    restart: unless-stopped
+    env_file: .env.production
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - polisi_storage:/var/www/html/storage/app
+    # PHP-FPM hidup bila port 9000 menerima koneksi. Status `unhealthy` terlihat di `docker compose ps`.
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  queue:
+    build:
+      context: ..
+      dockerfile: infra/docker/app.Dockerfile
+    image: polisi-app:local
+    restart: unless-stopped
+    env_file: .env.production
+    command: php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+    depends_on:
+      - app
+    volumes:
+      - polisi_storage:/var/www/html/storage/app
+
+  scheduler:
+    build:
+      context: ..
+      dockerfile: infra/docker/app.Dockerfile
+    image: polisi-app:local
+    restart: unless-stopped
+    env_file: .env.production
+    # Siklus pengambilan berjalan di kontainer ini. Kontainer yang baru mulai berarti siklus sebelumnya sudah mati,
+    # jadi kuncinya dilepas dulu; tanpa ini pengambilan per jam terhenti sampai 3 jam setelah tiap deploy.
+    command: sh -c "until php artisan ews:lepas-kunci; do sleep 3; done; exec php artisan schedule:work"
+    depends_on:
+      - app
+
+  web:
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+    image: polisi-web:local
+    restart: unless-stopped
+    env_file: .env.production
+    # Lokal: default 127.0.0.1:8088/8443. Produksi: POLISI_BIND=0.0.0.0, port 80 dan 443
+    # agar Caddy bisa memperoleh sertifikat HTTPS otomatis dari Let's Encrypt.
+    ports:
+      - "${POLISI_BIND:-127.0.0.1}:${POLISI_HTTP_PORT:-8088}:80"
+      - "${POLISI_BIND:-127.0.0.1}:${POLISI_HTTPS_PORT:-8443}:443"
+    depends_on:
+      - app
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  polisi_pgdata:
+  polisi_storage:
+  caddy_data:
+  caddy_config:

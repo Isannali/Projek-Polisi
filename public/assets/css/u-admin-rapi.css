@@ -1,0 +1,22 @@
+/* Perapian halaman Aduan (aduan/index.blade.php). */
+
+/* Aduan */
+.adu-chip { display: inline-flex; padding: 2px var(--sp-2); border-radius: var(--r-pill); background: var(--c-bg); color: var(--ink-700); font-size: var(--fs-12); font-weight: var(--fw-label); }
+.adu-detail-kepala { display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+.adu-detail-kepala h3 { margin: 0; }
+.adu-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sp-3) var(--sp-5); margin: 0 0 var(--sp-4); padding: var(--sp-4) 0; border-block: 1px solid var(--line-100); }
+.adu-info div { min-width: 0; }
+.adu-info dt { margin: 0 0 2px; color: var(--ink-600); font-size: var(--fs-12); font-weight: var(--fw-judul); letter-spacing: .04em; text-transform: uppercase; }
+.adu-info dd { margin: 0; color: var(--ink-900); font-size: var(--fs-small); overflow-wrap: anywhere; }
+.adu-isi { margin: 0 0 var(--sp-4); white-space: pre-wrap; line-height: var(--lh-isi); }
+.adu-seksi { display: grid; gap: var(--sp-2); margin: 0; padding: var(--sp-4) 0 0; border-top: 1px solid var(--line-100); }
+.adu-seksi + .adu-seksi { margin-top: var(--sp-4); }
+.adu-seksi h4 { margin: 0 0 var(--sp-1); font-size: var(--fs-body, 15px); color: var(--navy-900); }
+.adu-seksi label { color: var(--ink-600); font-size: var(--fs-13); font-weight: var(--fw-label); margin-top: var(--sp-2); }
+.adu-seksi input, .adu-seksi select, .adu-seksi textarea { width: 100%; max-width: 100%; box-sizing: border-box; min-width: 0; }
+.adu-seksi textarea { resize: vertical; }
+.adu-seksi .adu-aksi { display: flex; justify-content: flex-end; gap: var(--sp-2); margin-top: var(--sp-3); }
+.adu-seksi .btn-bahaya { color: var(--red-700); border-color: var(--c-kritis-bg); background: #fff; }
+.adu-seksi .btn-bahaya:hover { background: var(--c-kritis-bg); }
+@media (max-width:760px) { .adu-seksi .adu-aksi { justify-content: stretch; } .adu-seksi .adu-aksi .btn { flex: 1; min-height: var(--h-44); } }
+.adu-judul-seksi { margin: 0 0 var(--sp-2); font-size: var(--fs-13); color: var(--ink-600); text-transform: uppercase; letter-spacing: .04em; }

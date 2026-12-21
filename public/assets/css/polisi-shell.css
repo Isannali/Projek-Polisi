@@ -1,0 +1,6 @@
+/* Identitas Polisi untuk navigasi; warna status dan level tetap memakai token lama. */
+.app-sidebar { background: #102c26; }
+.app-sidebar .side-link.active { background: #165247; color: #fff; }
+.app-sidebar .side-link:focus-visible { outline: 2px solid #8fe1c6; outline-offset: -2px; }
+.app-sidebar .brand-word { letter-spacing: -.035em; }
+.app-sidebar .brand-tagline { color: #c6efe1; }

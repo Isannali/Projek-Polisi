@@ -1,0 +1,38 @@
+/* Kelas hasil pemindahan style inline statis (prefix um-u-). Nilai sama dengan style inline asalnya. */
+
+/* hoaks (show) */
+.um-u-legenda-merah { background: var(--red-600); }
+.um-u-legenda-biru { background: var(--blue-500); }
+.um-u-garis-dasar { stroke: var(--line-200); stroke-width: 1; }
+.um-u-garis-biru { stroke: var(--blue-500); stroke-width: 2.5; stroke-linejoin: round; }
+.um-u-garis-merah { stroke: var(--red-600); stroke-width: 2.5; stroke-linejoin: round; }
+.um-u-titik-merah { fill: var(--red-600); }
+
+/* kegiatan (halaman publik) */
+.um-u-max-860 { max-width: 860px; }
+.um-u-mt-8 { margin-top: var(--sp-2); }
+.um-u-figur { margin: var(--sp-6) 0; }
+.um-u-foto { width: 100%; border-radius: var(--r-md); }
+.um-u-paragraf { font-size: var(--fs-16); line-height: var(--lh-isi); margin: 0 0 var(--sp-4); }
+
+/* Lipat dan potong di ponsel (lipat-ponsel.js) */
+.lipat-ponsel > summary { display: none; }
+.lipat-ponsel-tombol { display: none; }
+@media (max-width:760px) {
+  .lipat-ponsel > summary { display: flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); border: 1px solid var(--line-200); border-radius: var(--r-md); background: var(--white); color: var(--blue-600); font-size: var(--fs-meta); font-weight: var(--fw-label); cursor: pointer; }
+  .lipat-ponsel[open] > summary { margin-bottom: var(--sp-3); }
+  [data-batas-ponsel]:not(.terbuka) > :nth-child(n+6) { display: none; }
+  .lipat-ponsel-tombol { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--h-44); margin-top: var(--sp-2); border: 1px solid var(--line-200); border-radius: var(--r-md); background: var(--white); color: var(--blue-600); font: inherit; font-size: var(--fs-meta); font-weight: var(--fw-label); cursor: pointer; }
+}
+
+/* Aduan: panduan alur dan dialog catat */
+.adu-panduan ol { margin: var(--sp-2) 0 var(--sp-4); padding-left: var(--sp-5); display: grid; gap: var(--sp-2); color: var(--ink-700); font-size: var(--fs-small); line-height: var(--lh-isi); }
+.adu-dialog { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: var(--sp-5); border: 0; border-radius: var(--r-lg); box-shadow: var(--sh-3); }
+.adu-dialog::backdrop { background: rgb(15 23 42 / 55%); }
+.um-u-aksi-dialog { display: flex; justify-content: flex-end; gap: var(--sp-2); margin-top: var(--sp-3); }
+
+/* Legenda warna SLA dan blok keadaan kosong yang menjelaskan asal item. */
+.legenda-sla { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); margin: var(--sp-2) 0; color: var(--ink-700); font-size: var(--fs-meta); }
+.legenda-sla-judul { font-weight: var(--fw-judul); }
+.legenda-sla span:not(.legenda-sla-judul) { display: inline-flex; align-items: center; gap: var(--sp-2); }
+.legenda-sla i { width: 14px; height: 6px; border-radius: var(--r-xs); }

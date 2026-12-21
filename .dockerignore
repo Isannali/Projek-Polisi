@@ -1,0 +1,25 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+tests
+storage/logs/*
+# Berkas unggahan dan rekap lokal: produksi menyimpannya di volume senlert_storage, bukan di dalam image.
+storage/app/*
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*
+database/database.sqlite
+infra/.env*
+infra/backups
+infra/backup
+/docs
+*.md
+# Alat pengembangan, bukan bagian aplikasi.
+graphify-out
+.agents
+.claude
+skills-lock.json
+.github

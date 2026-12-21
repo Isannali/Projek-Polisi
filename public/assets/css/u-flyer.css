@@ -1,0 +1,43 @@
+/* E-flyer klarifikasi hoaks: poster 1080x1350 (sama dengan PNG). Token: navy, emas, merah SENLERT. */
+@font-face { font-family: "Inter Flyer"; src: url("/assets/img/flyer/inter-variable.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+.flyer-halaman { margin: 0; overflow-x: hidden; background: #e9eef6; font-family: "Inter Flyer", Inter, system-ui, sans-serif; }
+.flyer-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 12px 16px; }
+.flyer-bar a, .flyer-bar button { min-height: 40px; padding: 0 16px; display: inline-flex; align-items: center; border: 1px solid #c9d3e3; border-radius: 999px; background: #fff; color: #0a1b3d; font: 600 14px/1 inherit; text-decoration: none; cursor: pointer; }
+.flyer-bar a:hover, .flyer-bar button:hover { background: #f3f6fb; }
+.flyer-bar a:focus-visible, .flyer-bar button:focus-visible { outline: 2px solid #1e4fd8; outline-offset: 2px; }
+.flyer-skala { --k: 1; width: calc(1080px * var(--k)); height: calc(1350px * var(--k)); margin: 0 auto 24px; overflow: hidden; position: relative; }
+.flyer { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; box-sizing: border-box; padding: 0 72px; overflow: hidden; display: flex; flex-direction: column; color: #fff; background: linear-gradient(180deg, #061024, #0f2a5c); transform: scale(var(--k)); transform-origin: top left; }
+.flyer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #c99a3e; }
+.fl-kepala { display: flex; align-items: center; gap: 28px; height: 207px; box-sizing: border-box; padding-top: 56px; border-bottom: 3px solid #e6c879; padding-bottom: 38px; margin-top: 0; }
+.fl-logo { width: 124px; height: 124px; flex: none; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+.fl-logo img { width: 84px; height: auto; }
+.fl-instansi { font-size: 22px; color: #e6c879; letter-spacing: .02em; text-transform: uppercase; }
+.fl-satuan { font-size: 44px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.fl-sub { font-size: 24px; color: #bec9de; }
+.fl-atas { display: flex; align-items: center; justify-content: flex-start; gap: 56px; height: 240px; padding-top: 30px; box-sizing: border-box; }
+.fl-stempel { display: inline-block; padding: 12px 32px; border: 12px solid #e04848; border-radius: 6px; color: #e04848; font-size: 88px; font-weight: 800; line-height: 1; transform: rotate(-5deg); margin-left: 24px; flex: none; }
+.fl-info { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 22px; margin-right: 0; }
+.fl-info dt { font-size: 22px; color: #e6c879; text-transform: uppercase; }
+.fl-info dd { margin: 8px 0 0; font-size: 30px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-tengah { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(10px, 5%, 60px); gap: 36px; padding-bottom: 20px; }
+.fl-klaim { display: flex; align-items: flex-start; }
+.fl-klaim-teks { flex: 1; min-width: 0; border-left: 8px solid #e04848; padding-left: 20px; }
+.fl-klaim-gbr { flex: none; object-fit: cover; border: 4px solid #e04848; margin: 8px 0 0 32px; box-sizing: content-box; }
+.fl-klaim h2, .fl-fakta h2 { margin: 0; font-size: 22px; font-weight: 600; color: #e6c879; text-transform: uppercase; }
+.fl-klaim p { margin: 12px 0 0; font-size: 34px; line-height: 48px; }
+.fl-fakta { position: relative; background: #12295a; border-radius: 20px; padding: 28px 40px 28px; }
+.fl-fakta::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 8px; background: #e6c879; }
+.fl-fakta h1 { margin: 14px 0 12px; font-size: 46px; line-height: 58px; font-weight: 700; }
+.fl-fakta p { margin: 0; font-size: 38px; line-height: 54px; }
+.fl-kaki { height: 180px; box-sizing: border-box; border-top: 3px solid #e6c879; padding-top: 18px; display: flex; justify-content: space-between; align-items: flex-start; }
+.fl-ajak { max-width: 740px; font-size: 28px; font-weight: 700; color: #e6c879; margin-top: 14px; }
+.fl-label { margin-top: 18px; font-size: 22px; color: #bec9de; }
+.fl-url { margin-top: 10px; font-size: 28px; }
+.fl-qr { width: 150px; height: 150px; flex: none; }
+@media print {
+  @page { size: 1080px 1350px; margin: 0; }
+  .flyer-bar { display: none; }
+  .flyer-halaman { background: #fff; }
+  .flyer-skala { --k: 1 !important; margin: 0; }
+  .flyer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
